@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PizzaPenny - Earn $PZPNY Tokens</title>
+    
+    <!-- Telegram JS -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <!-- Console Protection -->
+    <script>
+      (function() {
+        'use strict';
+        
+        // Disable console methods
+        const methods = ['log', 'debug', 'info', 'warn', 'error', 'assert', 'dir', 'dirxml', 'group', 'groupEnd', 'time', 'timeEnd', 'count', 'trace', 'profile', 'profileEnd', 'clear'];
+        methods.forEach(method => {
+          window.console[method] = function() {};
+        });
+        
+        // Disable right-click
+        document.addEventListener('contextmenu', function(e) {
+          e.preventDefault();
+          return false;
+        });
+        
+        // Disable key shortcuts
+        document.addEventListener('keydown', function(e) {
+          // F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+Shift+C
+          if (e.key === 'F12' || 
+              (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+              (e.ctrlKey && e.key === 'U')) {
+            e.preventDefault();
+            return false;
+          }
+        });
+        
+        // DevTools detection
+        let devtools = {open: false, orientation: null};
+        const threshold = 160;
+        
+        setInterval(function() {
+          if (window.outerHeight - window.innerHeight > threshold || 
+              window.outerWidth - window.innerWidth > threshold) {
+            if (!devtools.open) {
+              devtools.open = true;
+              document.body.innerHTML = '<div style="position:fixed;top:0;left:0;width:100vw;height:100vh;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Arial;font-size:24px;z-index:999999">⚠️ Developer tools not allowed</div>';
+              setTimeout(() => window.location.reload(), 2000);
+            }
+          } else {
+            devtools.open = false;
+          }
+        }, 500);
+      })();
+    </script>
+    
+    <!-- Telegram Analytics - Load only in Telegram environment -->
+    <script>
+      // More robust check for Telegram environment
+      function isTelegramEnvironment() {
+        // Check for multiple Telegram indicators
+        return (
+          // Telegram WebApp is available and has init data
+          (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData && window.Telegram.WebApp.initData.length > 0) ||
+          // User agent contains Telegram
+          navigator.userAgent.includes('Telegram') ||
+          // URL contains tgWebAppData parameter
+          window.location.search.includes('tgWebAppData') ||
+          // Check for Telegram specific window properties
+          window.TelegramWebviewProxy
+        );
+      }
+      
+      function loadTelegramAnalytics() {
+        if (isTelegramEnvironment()) {
+          console.log('Telegram environment detected - Loading Analytics...');
+          
+          // Dynamically load analytics script
+          const script = document.createElement('script');
+          script.src = 'https://tganalytics.xyz/index.js';
+          script.async = true;
+          script.onload = function() {
+            try {
+              if (window.telegramAnalytics) {
+                window.telegramAnalytics.init({
+                  token: 'eyJhcHBfbmFtZSI6InBpenphcGVubnlfYW5hbHl0aWNzIiwiYXBwX3VybCI6Imh0dHBzOi8vdC5tZS9waXp6YXBlbnlib3QiLCJhcHBfZG9tYWluIjoiaHR0cHM6Ly9taW5pLnBpenphcGVubnkuY29tLyJ9!120kDyWJNJSELCY6kaNsoChd2nIAgw13wqR3QofykMU=',
+                  appName: 'pizzapenny_analytics'
+                });
+                console.log('Telegram Analytics initialized successfully');
+              }
+            } catch (error) {
+              console.log('Failed to initialize Telegram Analytics:', error.message);
+            }
+          };
+          script.onerror = function() {
+            console.log('Failed to load Telegram Analytics script');
+          };
+          document.head.appendChild(script);
+        } else {
+          console.log('Not in Telegram environment - Analytics disabled');
+          // Create comprehensive mock analytics to prevent errors
+          window.telegramAnalytics = {
+            init: function() { 
+              console.log('[Analytics] Mock: init called'); 
+              return Promise.resolve();
+            },
+            track: function(eventName, parameters) { 
+              // Silently ignore tracking calls to prevent spam
+              return Promise.resolve();
+            }
+          };
+          // Also create TelegramAnalytics for compatibility
+          window.TelegramAnalytics = {
+            init: function() { 
+              console.log('[Analytics] Mock: TelegramAnalytics init called'); 
+              return Promise.resolve();
+            },
+            track: function(eventName, parameters) { 
+              // Silently ignore tracking calls to prevent spam
+              return Promise.resolve();
+            }
+          };
+        }
+      }
+      
+      // Wait for page load, then check environment
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() {
+          setTimeout(loadTelegramAnalytics, 1000);
+        });
+      } else {
+        setTimeout(loadTelegramAnalytics, 1000);
+      }
+    </script>
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Pizza Penny" />
+    
+    <!-- Critical CSS for modal z-index fix -->
+    <style>
+      /* Emergency z-index fixes for modal issues */
+      .slideup-modal-backdrop {
+        z-index: 999999 !important;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        overflow: hidden !important;
+      }
+      .slideup-modal-content {
+        z-index: 1000000 !important;
+        position: relative !important;
+        pointer-events: auto !important;
+      }
+      /* Ensure navigation stays below modals */
+      nav, .bottom-navigation, .header-navigation {
+        z-index: 30 !important;
+      }
+      /* Prevent any element from going above modals */
+      * {
+        z-index: auto;
+      }
+      .slideup-modal-backdrop * {
+        z-index: inherit;
+      }
+      /* Prevent background scrolling when modal is open */
+      body.modal-open {
+        overflow: hidden !important;
+        position: fixed !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+      /* Ensure modal content is touchable */
+      .slideup-modal-backdrop {
+        touch-action: none !important;
+      }
+      .slideup-modal-content {
+        touch-action: auto !important;
+      }
+      /* Fix for buttons in modal */
+      .slideup-modal-content button {
+        pointer-events: auto !important;
+        touch-action: manipulation !important;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      /* Fix for modal close button specifically */
+      .slideup-modal-content .close-button {
+        z-index: 1000001 !important;
+        position: relative !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+TELEGRAM WEB APP FIXES APPLIED - v1748363780
+
+1. Fullscreen mode - App now expands to fullscreen immediately on launch
+2. Z-index fixes - SlideUpModal now appears above navigation 
+3. Pizza game scale fix - Game no longer zooms in/out
+4. Viewport meta tag updated - Prevents pinch zoom
+5. Disable vertical swipes - Prevents accidental app closing

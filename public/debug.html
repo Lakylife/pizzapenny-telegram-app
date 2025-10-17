@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug</title>
+    <script>
+        // Log everything
+        window.addEventListener('error', (e) => {
+            console.error('JS Error:', e.error);
+            document.body.innerHTML += `<div style="color: red;">JS Error: ${e.error}</div>`;
+        });
+        
+        console.log('[DEBUG] Page loading...');
+        
+        // Check if React app loads
+        setTimeout(() => {
+            const root = document.getElementById('root');
+            if (root && root.innerHTML.trim() === '') {
+                document.body.innerHTML += '<div style="color: red;">React app did not mount!</div>';
+            } else {
+                document.body.innerHTML += '<div style="color: green;">React app mounted successfully</div>';
+            }
+        }, 3000);
+    </script>
+</head>
+<body style="background: #333; color: white; padding: 20px;">
+    <h1>Debug Info</h1>
+    <div id="root"></div>
+    
+    <!-- Load the actual React app -->
+    <script type="module" src="/assets/index-1748100414036.js?v=debug&t=1748100500"></script>
+</body>
+</html>

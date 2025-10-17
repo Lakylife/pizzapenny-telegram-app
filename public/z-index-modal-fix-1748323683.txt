@@ -1,0 +1,6 @@
+Z-index fix applied for SlideUpModal
+- Fixed modal appearing behind navigation
+- SlideUpModal now has z-index: 9999-10000
+- Navigation stays at z-index: 30
+- Claim Tokens modal should now appear above all other elements
+Timestamp: 1748323683

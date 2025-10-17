@@ -1,0 +1,23 @@
+{
+  "type": "BLOCKCHAIN_RESET",
+  "title": "🔄 Blockchain Reset - Akce Vyžadována",
+  "message": "\n🚨 DŮLEŽITÉ OZNÁMENÍ 🚨\n\nNáš blockchain systém byl kompletně resetován pro lepší výkon a správnost dat.\n\n📋 CO MUSÍTE UDĚLAT:\n\n1️⃣ VYTVOŘIT NOVÝ WALLET\n   • Jděte do Mining sekce\n   • Klikněte na \"Create New Wallet\"\n   • Uložte si svoje přístupové údaje\n\n2️⃣ RE-REGISTRACE JAKO MINER (volitelné)\n   • Po vytvoření wallet můžete začít těžit\n   • Nové mining odměny budou správně zobrazeny\n\n3️⃣ RE-REGISTRACE JAKO VALIDATOR (volitelné)\n   • Jděte do Staking sekce  \n   • Znovu stakujte svoje P tokeny\n   • Minimum: 10 ₱ tokenů\n\n💰 VAŠE PZPNY ZŮSTÁVAJÍ ZACHOVÁNY\nVšechny vaše PZPNY tokeny zůstávají v bezpečí ve vaší hře.\n\n✅ VÝHODY RESETU:\n• Správné zobrazování poplatků\n• Přesné mining statistiky\n• Lepší validator systém\n• Rychlejší transakce\n\n⏰ Doporučujeme provést tyto kroky co nejdříve.\n\n❓ Máte otázky? Kontaktujte podporu.\n    ",
+  "actions": [
+    {
+      "text": "Vytvořit Nový Wallet",
+      "url": "/mining",
+      "style": "primary"
+    },
+    {
+      "text": "Staking Info",
+      "url": "/staking",
+      "style": "secondary"
+    }
+  ],
+  "showUntil": "2025-06-16T09:07:52.984Z",
+  "priority": "high",
+  "dismissible": true,
+  "id": "blockchain_reset_2025_06_09",
+  "createdAt": "2025-06-09T09:07:52.987Z",
+  "global": true
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TON Connect Debug - Deep Check</title>
+    <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.js"></script>
+</head>
+<body>
+    <h1>TON Connect Deep Debug</h1>
+    <button id="connect">Connect Wallet</button>
+    <button id="check">Check Status</button>
+    <button id="clear">Clear Storage</button>
+    <div id="status"></div>
+    <pre id="logs"></pre>
+
+    <script>
+        const logs = [];
+        function log(msg, data) {
+            const time = new Date().toLocaleTimeString();
+            const entry = `[${time}] ${msg}${data ? ': ' + JSON.stringify(data, null, 2) : ''}`;
+            logs.push(entry);
+            document.getElementById('logs').textContent = logs.join('\n');
+            console.log(msg, data);
+        }
+
+        // Initialize TON Connect
+        const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+            manifestUrl: 'https://mini.pizzapenny.com/tonconnect-manifest-new.json',
+            walletsListConfiguration: {
+                includeWallets: [
+                    {
+                        appName: "tonkeeper",
+                        name: "Tonkeeper",
+                        imageUrl: "https://tonkeeper.com/assets/tonconnect-icon.png",
+                        aboutUrl: "https://tonkeeper.com",
+                        universalLink: "https://app.tonkeeper.com/ton-connect",
+                        bridgeUrl: "https://bridge.tonapi.io/bridge",
+                        platforms: ["ios", "android", "chrome", "firefox"]
+                    }
+                ]
+            }
+        });
+
+        // Check initial state
+        log('TonConnectUI initialized');
+        
+        // Monitor status changes
+        tonConnectUI.onStatusChange((wallet) => {
+            log('Status changed', wallet);
+            updateStatus();
+        });
+
+        // Check connection restored
+        tonConnectUI.connectionRestored.then(restored => {
+            log('Connection restored promise resolved', restored);
+            if (restored) {
+                log('Wallet was connected previously');
+            }
+        });
+
+        function updateStatus() {
+            const status = {
+                connected: tonConnectUI.connected,
+                account: tonConnectUI.account,
+                wallet: tonConnectUI.wallet
+            };
+            log('Current status', status);
+            document.getElementById('status').innerHTML = `
+                <h3>Current Status:</h3>
+                <p>Connected: ${status.connected}</p>
+                <p>Account: ${status.account ? status.account.address : 'None'}</p>
+                <p>Wallet: ${status.wallet ? status.wallet.name : 'None'}</p>
+            `;
+        }
+
+        // Connect button
+        document.getElementById('connect').onclick = async () => {
+            try {
+                log('Opening modal...');
+                const result = await tonConnectUI.openModal();
+                log('Modal result', result);
+            } catch (error) {
+                log('Error opening modal', error.message);
+            }
+        };
+
+        // Check button
+        document.getElementById('check').onclick = () => {
+            updateStatus();
+            
+            // Check localStorage
+            const storage = {};
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.includes('ton-connect')) {
+                    storage[key] = localStorage.getItem(key);
+                }
+            }
+            log('TON Connect localStorage', storage);
+        };
+
+        // Clear button
+        document.getElementById('clear').onclick = () => {
+            for (let i = localStorage.length - 1; i >= 0; i--) {
+                const key = localStorage.key(i);
+                if (key.includes('ton-connect')) {
+                    localStorage.removeItem(key);
+                }
+            }
+            log('Cleared TON Connect storage');
+            location.reload();
+        };
+
+        // Initial check
+        setTimeout(updateStatus, 100);
+    </script>
+</body>
+</html>

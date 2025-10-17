@@ -1,0 +1,32 @@
+{
+  "name": "pizzapenny-mini-app",
+  "version": "1.0.0",
+  "description": "PizzaPenny Telegram Mini App - Crypto Gaming Rewards Platform",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd backend && npm run dev",
+    "client": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "start": "cd backend && npm start",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install"
+  },
+  "keywords": [
+    "telegram",
+    "mini-app",
+    "ton",
+    "blockchain",
+    "gaming"
+  ],
+  "author": "PizzaPenny Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "axios": "^1.9.0",
+    "dotenv": "^16.5.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.14.1"
+  }
+}

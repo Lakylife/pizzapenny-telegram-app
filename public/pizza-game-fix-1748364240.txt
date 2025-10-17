@@ -1,0 +1,8 @@
+PIZZA GAME FIXES APPLIED - v1748364240
+
+1. Fixed infinite loop when game fails to start
+2. Added retry logic with max 3 attempts
+3. Auto-closes stuck sessions and retries
+4. Shows manual start button after 3 failed attempts
+5. Fixed stuck game sessions in database
+6. Added proper error handling

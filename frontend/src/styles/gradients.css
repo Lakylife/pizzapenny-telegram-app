@@ -1,0 +1,185 @@
+/* Gradient Background Utilities */
+
+/* Gradient backgrounds - matching current Tailwind gradients */
+
+/* Purple gradients */
+.bg-gradient-to-r.from-purple-600.to-pink-600 {
+  background: linear-gradient(to right, #9333ea, #db2777);
+}
+
+.bg-gradient-purple-opacity {
+  background: linear-gradient(to bottom right, rgba(168, 85, 247, 0.2), rgba(236, 72, 153, 0.2));
+}
+
+.bg-gradient-purple-dark-opacity {
+  background: linear-gradient(to bottom right, rgba(88, 28, 135, 0.2), #111827);
+}
+
+.bg-gradient-purple-darker-opacity {
+  background: linear-gradient(to bottom right, rgba(88, 28, 135, 0.3), rgba(17, 24, 39, 0.9));
+}
+
+/* Cyan gradients */
+.bg-gradient-to-r.from-cyan-400.to-purple-400 {
+  background: linear-gradient(to right, #22d3ee, #a78bfa);
+}
+
+.bg-gradient-cyan-subtle {
+  background: linear-gradient(to right, rgba(6, 182, 212, 0.05), rgba(168, 85, 247, 0.05), rgba(6, 182, 212, 0.05));
+}
+
+/* Orange gradients */
+.bg-gradient-orange-opacity {
+  background: linear-gradient(to bottom right, rgba(249, 115, 22, 0.2), rgba(239, 68, 68, 0.2));
+}
+
+/* Gray gradients */
+.bg-gradient-to-br.from-gray-900.to-black {
+  background: linear-gradient(to bottom right, #111827, #000000);
+}
+
+.bg-gradient-gray-purple {
+  background: linear-gradient(to bottom right, #111827, rgba(88, 28, 135, 0.2), #111827);
+}
+
+.bg-gradient-gray-purple-opacity {
+  background: linear-gradient(to bottom right, rgba(17, 24, 39, 0.9), rgba(88, 28, 135, 0.3), rgba(17, 24, 39, 0.9));
+}
+
+/* Text gradients */
+.bg-gradient-to-r.from-cyan-400.to-purple-400.bg-clip-text.text-transparent {
+  background: linear-gradient(to right, #22d3ee, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gradient-to-r.from-purple-400.to-pink-400.bg-clip-text.text-transparent {
+  background: linear-gradient(to right, #a78bfa, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Border gradients with pseudo-elements */
+.border-gradient-purple {
+  position: relative;
+  background: linear-gradient(135deg, #1f2937, #374151);
+  border-radius: var(--radius-2xl);
+}
+
+.border-gradient-purple::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(236, 72, 153, 0.3));
+  border-radius: inherit;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: xor;
+  -webkit-mask-composite: xor;
+}
+
+.border-gradient-cyan {
+  position: relative;
+  background: linear-gradient(135deg, #1f2937, #374151);
+  border-radius: var(--radius-2xl);
+}
+
+.border-gradient-cyan::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.3), rgba(168, 85, 247, 0.3));
+  border-radius: inherit;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: xor;
+  -webkit-mask-composite: xor;
+}
+
+/* Animated gradients */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+/* Card backgrounds */
+.card-gradient-purple {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+.card-gradient-cyan {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(168, 85, 247, 0.1));
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+.card-gradient-orange {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(239, 68, 68, 0.1));
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+.card-gradient-green {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(34, 197, 94, 0.1));
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+/* Hover effects for cards */
+.card-hover-purple:hover {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(236, 72, 153, 0.15));
+  border-color: rgba(139, 92, 246, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.2);
+}
+
+.card-hover-cyan:hover {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(168, 85, 247, 0.15));
+  border-color: rgba(6, 182, 212, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(6, 182, 212, 0.2);
+}
+
+/* Button gradients */
+.btn-gradient-purple {
+  background: linear-gradient(135deg, #9333ea, #db2777);
+  border: none;
+  color: white;
+  font-weight: 600;
+  transition: all var(--transition-normal);
+}
+
+.btn-gradient-purple:hover {
+  background: linear-gradient(135deg, #7c3aed, #be185d);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(147, 51, 234, 0.3);
+}
+
+.btn-gradient-cyan {
+  background: linear-gradient(135deg, #0891b2, #7c3aed);
+  border: none;
+  color: white;
+  font-weight: 600;
+  transition: all var(--transition-normal);
+}
+
+.btn-gradient-cyan:hover {
+  background: linear-gradient(135deg, #0e7490, #6d28d9);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(8, 145, 178, 0.3);
+}

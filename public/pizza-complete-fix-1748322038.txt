@@ -1,0 +1,9 @@
+Pizza Game Complete Fix - 2025-01-27 03:27:18
+
+Fixed issues:
+1. Timer effect now includes timeLeft in dependencies
+2. Initial timeLeft state properly initialized with getGameTime() instead of 0
+3. getGameTime is now memoized with useCallback
+4. Removed safety check that was preventing timer from starting
+
+This should resolve the issue where games were ending immediately with 0 duration.

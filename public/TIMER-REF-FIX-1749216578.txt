@@ -1,0 +1,9 @@
+TIMER REF FIX - $(date)
+
+Final fix for timer issues:
+1. Created endGameRef to avoid dependency hell in useEffect
+2. Removed endGame from timer useEffect dependencies 
+3. Timer now has stable dependencies: [gameStarted, gameOver, showTutorial]
+4. endGame is called via ref to avoid closure issues
+
+This should finally make the timer work without restarts.

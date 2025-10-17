@@ -1,0 +1,5 @@
+Presale statistics layout redesigned:
+- Total Raised now displays full width on top
+- Participants and Tokens Sold are side by side below
+- All values centered for better alignment
+- Fixes issue with long "Total Raised" values not fitting on one line

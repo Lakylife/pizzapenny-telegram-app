@@ -1,0 +1,10 @@
+TIMER FINAL FIX - $(date)
+
+Changes:
+1. Initialize timeLeft to 0 instead of getGameTime() to avoid dependency issues
+2. Set correct time in startGame function
+3. Timer starts only when game is started AND tutorial is finished
+4. Removed timeLeft from dependencies to prevent restart loops
+5. Added proper cleanup of existing timers
+
+Timer should now count down properly from start to finish.

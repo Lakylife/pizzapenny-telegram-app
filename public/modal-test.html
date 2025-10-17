@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Modal Z-Index Debug</title>
+    <style>
+        body {
+            font-family: monospace;
+            margin: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .test-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 999999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: #333;
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 1000000;
+            position: relative;
+        }
+        .nav-simulation {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: #4a90e2;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .slideup-modal-backdrop {
+            z-index: 999999 !important;
+            position: fixed !important;
+        }
+        .slideup-modal-content {
+            z-index: 1000000 !important;
+            position: relative !important;
+        }
+    </style>
+    <link rel="stylesheet" href="/ULTIMATE-MODAL-FIX-1748323942.css?v=1748323942">
+</head>
+<body>
+    <h1>Modal Z-Index Debug Test</h1>
+    <p>This page tests if modal CSS fixes are working.</p>
+    
+    <button onclick="showModal()">Show Test Modal</button>
+    <button onclick="checkZIndex()">Check Z-Index Values</button>
+    
+    <div id="results"></div>
+    
+    <!-- Simulated Navigation -->
+    <div class="nav-simulation">
+        Navigation (z-index: 30)
+    </div>
+    
+    <!-- Test Modal -->
+    <div id="testModal" class="test-modal slideup-modal-backdrop" style="display: none;">
+        <div class="modal-content slideup-modal-content">
+            <h3>Test Modal</h3>
+            <p>If you can click this button, the modal is working:</p>
+            <button onclick="hideModal()">Claim Tokens (Test)</button>
+            <button onclick="hideModal()">Close Modal</button>
+        </div>
+    </div>
+
+    <script>
+        function showModal() {
+            document.getElementById('testModal').style.display = 'flex';
+            document.body.classList.add('modal-open');
+        }
+        
+        function hideModal() {
+            document.getElementById('testModal').style.display = 'none';
+            document.body.classList.remove('modal-open');
+        }
+        
+        function checkZIndex() {
+            const modal = document.getElementById('testModal');
+            const content = modal.querySelector('.slideup-modal-content');
+            const nav = document.querySelector('.nav-simulation');
+            
+            const modalZ = window.getComputedStyle(modal).zIndex;
+            const contentZ = window.getComputedStyle(content).zIndex;
+            const navZ = window.getComputedStyle(nav).zIndex;
+            
+            document.getElementById('results').innerHTML = `
+                <h3>Z-Index Values:</h3>
+                <p>Modal backdrop: ${modalZ}</p>
+                <p>Modal content: ${contentZ}</p>
+                <p>Navigation: ${navZ}</p>
+                <p><strong>${modalZ > navZ ? 'PASS' : 'FAIL'}</strong>: Modal is ${modalZ > navZ ? 'above' : 'below'} navigation</p>
+            `;
+        }
+        
+        // Auto-check on page load
+        window.addEventListener('load', checkZIndex);
+    </script>
+</body>
+</html>

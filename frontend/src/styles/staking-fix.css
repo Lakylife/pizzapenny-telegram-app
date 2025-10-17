@@ -1,0 +1,111 @@
+/* Staking Page Interactivity Fix */
+
+/* Ensure all buttons and inputs are interactive */
+.stake-input,
+.stake-button,
+button[type="button"],
+input[type="text"],
+input[type="number"],
+input[inputMode="numeric"],
+.staking-plan-card,
+.staking-plan-card button {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto !important;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Modal z-index values are now managed in z-index-system.css */
+.modal-overlay,
+[role="dialog"] {
+  pointer-events: auto !important;
+}
+
+.modal-content {
+  pointer-events: auto !important;
+}
+
+/* Fix for mobile tap issues */
+@media (hover: none) and (pointer: coarse) {
+  button,
+  input,
+  .clickable {
+    cursor: pointer !important;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Ensure staking cards are clickable */
+.staking-plan-card {
+  cursor: pointer !important;
+  position: relative;
+  pointer-events: auto !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.staking-plan-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.staking-plan-card:active {
+  transform: scale(0.98);
+}
+
+/* Fix input field interaction */
+input[type="text"][inputMode="numeric"],
+input[type="number"][inputMode="numeric"],
+input[type="number"] {
+  -webkit-appearance: none;
+  -moz-appearance: textfield;
+  appearance: textfield;
+  font-size: 16px; /* Prevent zoom on iOS */
+  pointer-events: auto !important;
+  touch-action: manipulation;
+  background-color: rgb(55, 65, 81) !important;
+  color: white !important;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+input[type="text"][inputMode="numeric"]:focus,
+input[type="number"][inputMode="numeric"]:focus,
+input[type="number"]:focus {
+  outline: 2px solid #8b5cf6 !important;
+  outline-offset: 2px;
+  border-color: #8b5cf6 !important;
+  
+}
+
+/* Remove number input spinners */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Fix button hover states */
+button:not(:disabled):hover {
+  opacity: 0.9;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* Ensure proper focus states */
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #06b6d4;
+  outline-offset: 2px;
+}

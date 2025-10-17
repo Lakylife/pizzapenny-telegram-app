@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socket.IO Debug Test</title>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .log {
+            background: #333;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .error { color: #ff6b6b; }
+        .success { color: #4ecdc4; }
+        .info { color: #45b7d1; }
+        button {
+            background: #4ecdc4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        input {
+            background: #333;
+            color: white;
+            border: 1px solid #555;
+            padding: 8px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Socket.IO Connection Debug</h1>
+    
+    <div>
+        <label for="serverUrl">Server URL:</label>
+        <input type="text" id="serverUrl" value="wss://mini.pizzapenny.com" style="width: 300px;">
+        <button onclick="testConnection()">Test Connection</button>
+        <button onclick="clearLog()">Clear Log</button>
+    </div>
+    
+    <div>
+        <label for="authToken">Auth Token:</label>
+        <input type="text" id="authToken" placeholder="Enter auth token" style="width: 300px;">
+    </div>
+    
+    <div class="log" id="logContainer">
+        <div class="info">Ready to test Socket.IO connection...</div>
+    </div>
+
+    <script>
+        let socket = null;
+        
+        function log(message, type = 'info') {
+            const logContainer = document.getElementById('logContainer');
+            const div = document.createElement('div');
+            div.className = type;
+            div.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logContainer.appendChild(div);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+        
+        function clearLog() {
+            document.getElementById('logContainer').innerHTML = '<div class="info">Ready to test Socket.IO connection...</div>';
+        }
+        
+        function testConnection() {
+            if (socket) {
+                log('Disconnecting existing socket...', 'info');
+                socket.disconnect();
+            }
+            
+            const serverUrl = document.getElementById('serverUrl').value;
+            const authToken = document.getElementById('authToken').value;
+            
+            log(`Testing connection to: ${serverUrl}`, 'info');
+            log(`Auth token: ${authToken ? 'PROVIDED' : 'NOT PROVIDED'}`, 'info');
+            
+            // Test connection options similar to the frontend
+            const socketOptions = {
+                transports: ['websocket', 'polling'],
+                autoConnect: true,
+                reconnection: true,
+                reconnectionAttempts: 3,
+                reconnectionDelay: 5000,
+                reconnectionDelayMax: 20000,
+                timeout: 20000,
+                upgrade: true,
+                forceNew: false
+            };
+            
+            if (authToken) {
+                socketOptions.auth = {
+                    token: authToken,
+                    userId: 1, // dummy user ID
+                    telegramId: 123456789 // dummy telegram ID
+                };
+            }
+            
+            log(`Connection options: ${JSON.stringify(socketOptions, null, 2)}`, 'info');
+            
+            socket = io(serverUrl, socketOptions);
+            
+            // Connection events
+            socket.on('connect', () => {
+                log('✅ Socket connected successfully!', 'success');
+                log(`Socket ID: ${socket.id}`, 'success');
+                log(`Transport: ${socket.io.engine.transport.name}`, 'info');
+                
+                // Test emitting a basic event
+                socket.emit('farming:start');
+                log('Sent farming:start event', 'info');
+            });
+            
+            socket.on('connect_error', (error) => {
+                log(`❌ Connection error: ${error.message}`, 'error');
+                log(`Error type: ${error.type}`, 'error');
+                log(`Error description: ${error.description}`, 'error');
+                log(`Error context: ${error.context}`, 'error');
+                log(`Error data: ${JSON.stringify(error.data)}`, 'error');
+            });
+            
+            socket.on('disconnect', (reason) => {
+                log(`🔌 Socket disconnected: ${reason}`, 'info');
+            });
+            
+            socket.on('error', (error) => {
+                log(`❌ Socket error: ${error}`, 'error');
+            });
+            
+            // Test farming events
+            socket.on('farming:started', (data) => {
+                log(`✅ Received farming:started: ${JSON.stringify(data)}`, 'success');
+            });
+            
+            socket.on('farming:error', (data) => {
+                log(`❌ Received farming:error: ${JSON.stringify(data)}`, 'error');
+            });
+            
+            // Engine events for debugging
+            socket.io.engine.on('upgrade', () => {
+                log(`🔄 Transport upgraded to: ${socket.io.engine.transport.name}`, 'info');
+            });
+            
+            socket.io.engine.on('upgradeError', (error) => {
+                log(`❌ Upgrade error: ${error.message}`, 'error');
+            });
+            
+            // Timeout test
+            setTimeout(() => {
+                if (socket && !socket.connected) {
+                    log('⏰ Connection timeout - still not connected after 30 seconds', 'error');
+                }
+            }, 30000);
+        }
+        
+        // Auto-populate auth token from localStorage if available
+        window.onload = function() {
+            const authToken = localStorage.getItem('authToken');
+            if (authToken) {
+                document.getElementById('authToken').value = authToken;
+                log(`Found auth token in localStorage: ${authToken.substring(0, 20)}...`, 'info');
+            }
+        };
+    </script>
+</body>
+</html>

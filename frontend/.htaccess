@@ -1,0 +1,22 @@
+# Block access from non-Telegram sources
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Check for Telegram User-Agent
+    RewriteCond %{HTTP_USER_AGENT} !TelegramWebApp [NC]
+    # Check for Telegram referer as a backup
+    RewriteCond %{HTTP_REFERER} !^https://.*?telegram\.org [NC]
+    
+    # If neither Telegram condition is met, serve the redirect page
+    RewriteRule ^(.*)$ /telegram-only.html [L]
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Secure cookies
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set X-Frame-Options "DENY"
+</IfModule>

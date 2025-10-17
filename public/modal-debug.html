@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modal Debug Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #1a1a1a;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        
+        #debug-output {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            padding: 10px;
+            border: 1px solid #666;
+            border-radius: 5px;
+            font-size: 12px;
+            max-width: 300px;
+            z-index: 99999999;
+        }
+        
+        .test-button {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        
+        .test-button:hover {
+            background: #357abd;
+        }
+        
+        .element-info {
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Modal Debug Test</h1>
+    
+    <div id="debug-output">
+        <h3>Debug Info</h3>
+        <div id="debug-info">Waiting for modal...</div>
+    </div>
+    
+    <button class="test-button" onclick="checkModals()">Check All Modals</button>
+    <button class="test-button" onclick="checkZIndex()">Check Z-Index</button>
+    <button class="test-button" onclick="checkOverflow()">Check Body Overflow</button>
+    <button class="test-button" onclick="simulateClick()">Simulate Modal Click</button>
+    
+    <script>
+        function log(message) {
+            const debugInfo = document.getElementById('debug-info');
+            debugInfo.innerHTML += `<div>${new Date().toLocaleTimeString()}: ${message}</div>`;
+            console.log(message);
+        }
+        
+        function checkModals() {
+            log('=== Checking all modals ===');
+            
+            // Check for modal-backdrop elements
+            const backdrops = document.querySelectorAll('.modal-backdrop');
+            log(`Found ${backdrops.length} modal-backdrop elements`);
+            
+            backdrops.forEach((backdrop, index) => {
+                const computed = window.getComputedStyle(backdrop);
+                log(`Modal ${index + 1}:`);
+                log(`- Display: ${computed.display}`);
+                log(`- Z-index: ${computed.zIndex}`);
+                log(`- Position: ${computed.position}`);
+                log(`- Visibility: ${computed.visibility}`);
+                log(`- Opacity: ${computed.opacity}`);
+                log(`- Pointer-events: ${computed.pointerEvents}`);
+                
+                // Check if it's a SlideUpModal
+                const isSlideUp = backdrop.querySelector('.items-end');
+                log(`- Is SlideUpModal: ${!!isSlideUp}`);
+                
+                // Check children
+                const modalContent = backdrop.querySelector('[style*="z-index"]');
+                if (modalContent) {
+                    const modalComputed = window.getComputedStyle(modalContent);
+                    log(`- Modal content z-index: ${modalComputed.zIndex}`);
+                }
+            });
+            
+            // Check for data-modal elements
+            const dataModals = document.querySelectorAll('[data-modal="true"]');
+            log(`Found ${dataModals.length} data-modal elements`);
+            
+            dataModals.forEach((modal, index) => {
+                const computed = window.getComputedStyle(modal);
+                log(`Data-modal ${index + 1}: z-index=${computed.zIndex}`);
+            });
+        }
+        
+        function checkZIndex() {
+            log('=== Checking Z-Index hierarchy ===');
+            
+            const elements = document.querySelectorAll('*');
+            const zIndexElements = [];
+            
+            elements.forEach(el => {
+                const computed = window.getComputedStyle(el);
+                const zIndex = computed.zIndex;
+                
+                if (zIndex !== 'auto' && zIndex !== '0') {
+                    zIndexElements.push({
+                        element: el,
+                        zIndex: parseInt(zIndex) || 0,
+                        className: el.className,
+                        id: el.id,
+                        tagName: el.tagName
+                    });
+                }
+            });
+            
+            // Sort by z-index
+            zIndexElements.sort((a, b) => b.zIndex - a.zIndex);
+            
+            // Show top 10
+            log('Top 10 z-index elements:');
+            zIndexElements.slice(0, 10).forEach(item => {
+                log(`${item.zIndex}: ${item.tagName}${item.id ? '#' + item.id : ''} ${item.className}`);
+            });
+        }
+        
+        function checkOverflow() {
+            log('=== Checking body overflow ===');
+            
+            const body = document.body;
+            const html = document.documentElement;
+            
+            log(`Body overflow: ${body.style.overflow || 'not set'}`);
+            log(`Body overflow (computed): ${window.getComputedStyle(body).overflow}`);
+            log(`HTML overflow: ${html.style.overflow || 'not set'}`);
+            log(`HTML overflow (computed): ${window.getComputedStyle(html).overflow}`);
+            
+            // Check all elements with overflow hidden
+            const overflowHidden = document.querySelectorAll('[style*="overflow"]');
+            log(`Elements with overflow style: ${overflowHidden.length}`);
+            
+            overflowHidden.forEach(el => {
+                log(`- ${el.tagName}.${el.className}: ${el.style.overflow}`);
+            });
+        }
+        
+        function simulateClick() {
+            log('=== Simulating modal click ===');
+            
+            // Find modal backdrop
+            const backdrop = document.querySelector('.modal-backdrop');
+            if (!backdrop) {
+                log('No modal backdrop found!');
+                return;
+            }
+            
+            // Add click listener to debug
+            backdrop.addEventListener('click', function(e) {
+                log(`Click detected on: ${e.target.className}`);
+                log(`Current target: ${e.currentTarget.className}`);
+                log(`Event propagation stopped: ${e.defaultPrevented}`);
+            }, { capture: true });
+            
+            // Check for close button
+            const closeButton = backdrop.querySelector('button');
+            if (closeButton) {
+                log('Found close button, checking...');
+                const computed = window.getComputedStyle(closeButton);
+                log(`- Display: ${computed.display}`);
+                log(`- Visibility: ${computed.visibility}`);
+                log(`- Pointer-events: ${computed.pointerEvents}`);
+                log(`- Z-index: ${computed.zIndex}`);
+                
+                // Check if button is clickable
+                const rect = closeButton.getBoundingClientRect();
+                const elementAtPoint = document.elementFromPoint(rect.left + rect.width/2, rect.top + rect.height/2);
+                log(`- Element at button position: ${elementAtPoint?.tagName}.${elementAtPoint?.className}`);
+                log(`- Is button clickable: ${elementAtPoint === closeButton}`);
+            }
+        }
+        
+        // Auto-check every 2 seconds
+        setInterval(() => {
+            const modals = document.querySelectorAll('.modal-backdrop');
+            if (modals.length > 0 && !window.lastModalCount) {
+                log('Modal detected! Running checks...');
+                checkModals();
+                window.lastModalCount = modals.length;
+            } else if (modals.length === 0 && window.lastModalCount) {
+                log('Modal closed');
+                window.lastModalCount = 0;
+            }
+        }, 2000);
+        
+        // Monitor DOM changes
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach(mutation => {
+                mutation.addedNodes.forEach(node => {
+                    if (node.nodeType === 1 && node.classList?.contains('modal-backdrop')) {
+                        log('New modal added to DOM!');
+                        setTimeout(checkModals, 100);
+                    }
+                });
+            });
+        });
+        
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+        
+        log('Debug mode initialized');
+    </script>
+</body>
+</html>

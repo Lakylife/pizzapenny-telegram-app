@@ -1,0 +1,10 @@
+PIZZA GAME TIMER FIXED - $(date)
+
+Changes made:
+1. Removed timer pause on pizza collection
+2. Timer now runs continuously without stopping
+3. Proper endGame call when timer reaches 0
+4. Fixed dependency array for timer useEffect
+5. Removed unused isCollectingPizza state
+
+The timer will now count down from start to finish without any interruptions.

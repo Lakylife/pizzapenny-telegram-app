@@ -1,0 +1,6 @@
+TIMER FIXED - $(date)
+
+Problem: Timer wasn't running because useEffect had timeLeft in dependencies, 
+causing it to restart on every tick.
+
+Solution: Removed timeLeft from dependencies array, timer now runs continuously.

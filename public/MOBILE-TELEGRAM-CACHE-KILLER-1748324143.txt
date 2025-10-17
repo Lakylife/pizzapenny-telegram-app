@@ -1,0 +1,23 @@
+🔥 MOBILE TELEGRAM CACHE KILLER 🔥
+Timestamp: 1748324143 
+Date: 2025-01-27 04:09:03
+
+APPLIED MOBILE-SPECIFIC FIXES:
+✅ Maximum z-index (2147483647) for mobile
+✅ Hardware acceleration with translateZ
+✅ Webkit-specific transforms
+✅ Mobile viewport fixes (100dvh)
+✅ Navigation completely hidden when modal open
+✅ Aggressive cache clearing for Telegram WebView
+✅ Multiple cache-busting strategies
+✅ No-cache headers
+
+FOR MOBILE USERS:
+If modal still doesn't work:
+1. Close Telegram completely (swipe away from recent apps)
+2. Reopen Telegram
+3. Clear Telegram cache in phone settings
+4. Try opening the app again
+
+The mobile version now uses z-index: 2147483647 (maximum possible)
+and forcibly hides navigation when modal is open.

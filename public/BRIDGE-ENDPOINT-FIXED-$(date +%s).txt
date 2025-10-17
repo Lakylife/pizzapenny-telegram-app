@@ -1,0 +1,5 @@
+Backend bridge endpoints fixed at $(date)
+- Added missing blockchain_address columns to user_blockchain_wallets table
+- Mini app backend restarted
+- Nginx reloaded for cache clearing
+- Bridge endpoints now return proper auth errors instead of 500 errors

@@ -1,0 +1,110 @@
+# Environment variables - NEVER COMMIT THESE!
+.env
+.env.*
+*.env
+!.env.example
+backend/.env
+frontend/.env
+frontend/.env.production
+frontend/.env.development
+frontend/.env.mini
+
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build outputs
+dist/
+build/
+backend/dist/
+frontend/dist/
+frontend/build/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+error.log
+backend/logs/
+backend/server.log
+pm2*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.iml
+*.sublime-*
+
+# Testing
+coverage/
+.nyc_output/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Backups - CONTAINS SENSITIVE DATA
+backups/
+*.backup
+*.bak
+*.sql.gz
+*.backup.*
+
+# PM2
+.pm2/
+ecosystem.config.js.backup
+
+# Redis
+dump.rdb
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Sensitive data - NEVER COMMIT!
+secrets/
+credentials/
+*.pem
+*.key
+*.cert
+
+# User uploads
+uploads/
+public/uploads/
+
+# Cache
+.cache/
+*.cache
+.parcel-cache/
+
+# Test and debug files
+test-*.js
+test-*.sh
+check-*.js
+fix-*.js
+debug-*.js
+verify-*.js
+*-test.js
+*-debug.js
+
+# Documentation that may contain sensitive info
+CLAUDE.md
+.claude/
+OPRAVY.md
+*_FIX*.md
+*_SUMMARY.md
+AGENTS.md

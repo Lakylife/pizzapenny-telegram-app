@@ -1,0 +1,15 @@
+FINAL-WALLET-NAVIGATION-FIX-1748677953487.txt
+
+Opraveno:
+- ✅ BlockchainJS API připojen na localhost:2524
+- ✅ Nginx proxy pro /api/wallet/ a /api/blockchain/
+- ✅ Přístup povolen všem uživatelům (dočasně)
+- ✅ Build timestamp: 1748677953487
+- ✅ Debug console.log přidán
+
+Nová wallet navigace by se měla zobrazit když:
+1. Jdete do /wallet sekce
+2. Máte vytvořený blockchain wallet
+3. Vyčistíte cache v Telegram aplikaci
+
+Wallet menu obsahuje: Home | Wallet | Bridge | Mining | History

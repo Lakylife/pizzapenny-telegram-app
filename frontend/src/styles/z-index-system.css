@@ -1,0 +1,63 @@
+/* Z-Index System - Centralized z-index management */
+
+:root {
+  /* Z-Index Scale - Keep it simple and maintainable */
+  --z-negative: -1;      /* Behind content (decorative elements) */
+  --z-base: 0;           /* Default stacking */
+  --z-dropdown: 10;      /* Dropdowns, tooltips */
+  --z-sticky: 20;        /* Sticky elements */
+  --z-fixed: 30;         /* Fixed headers/footers */
+  --z-backdrop: 40;      /* Modal backdrops */
+  --z-modal: 50;         /* Modal content */
+  --z-popover: 60;       /* Popovers, toasts */
+  --z-tooltip: 70;       /* Tooltips */
+  --z-notification: 80;  /* Important notifications */
+  --z-maximum: 90;       /* Maximum z-index (critical UI) */
+}
+
+/* Component-specific z-index assignments */
+
+/* Background decorative elements */
+.z-negative { z-index: var(--z-negative) !important; }
+.floating-orb { z-index: var(--z-negative); }
+.pulse-glow::before { z-index: var(--z-negative); }
+
+/* Game elements */
+.game-crumb { z-index: var(--z-dropdown); }
+.game-pizza { z-index: var(--z-sticky); }
+.game-pizza-special { z-index: var(--z-fixed); }
+
+/* Navigation */
+.bottom-navigation { z-index: var(--z-fixed) !important; }
+.header-navigation { z-index: var(--z-fixed) !important; }
+
+/* Modals and overlays */
+.modal-backdrop { z-index: var(--z-backdrop) !important; }
+.modal-content { z-index: var(--z-modal) !important; }
+.modal-overlay { z-index: var(--z-backdrop) !important; }
+
+/* SlideUpModal - should be above everything including navigation */
+.slideup-modal-backdrop { z-index: 9999 !important; }
+.slideup-modal-content { z-index: 10000 !important; }
+
+/* Special high-priority elements */
+.fullscreen-modal { z-index: var(--z-popover) !important; }
+.toast-container { z-index: var(--z-notification) !important; }
+.offline-indicator { z-index: var(--z-notification) !important; }
+.game-loading-screen { z-index: var(--z-maximum) !important; }
+
+/* Data attribute based z-index */
+[data-modal="true"] { z-index: var(--z-modal) !important; }
+
+/* Utility classes matching Tailwind but with our scale */
+.z-0 { z-index: var(--z-base) !important; }
+.z-10 { z-index: var(--z-dropdown) !important; }
+.z-20 { z-index: var(--z-sticky) !important; }
+.z-30 { z-index: var(--z-fixed) !important; }
+.z-40 { z-index: var(--z-backdrop) !important; }
+.z-50 { z-index: var(--z-modal) !important; }
+
+/* Remove extremely high z-index values */
+.modal-backdrop:has(.items-end) {
+  z-index: var(--z-modal) !important;
+}

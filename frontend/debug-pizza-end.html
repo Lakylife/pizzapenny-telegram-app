@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pizza Game End Debug</title>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <h1>Pizza Game End Debug</h1>
+    <button onclick="testPizzaEnd()">Test Pizza Game End</button>
+    <div id="result"></div>
+
+    <script>
+        async function testPizzaEnd() {
+            const result = document.getElementById('result');
+            result.innerHTML = 'Testing...';
+            
+            try {
+                console.log('🍕 Starting pizza end test...');
+                
+                // Mock API call similar to frontend
+                const gameEndData = {
+                    session_id: 230, // Use existing session
+                    score: 150,
+                    bonus_experience: 25,
+                    pizzas_collected: 15
+                };
+                
+                console.log('🍕 Sending data:', gameEndData);
+                
+                const response = await axios.post('/api/v1/games/pizza/end', gameEndData, {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('authToken'),
+                        'Content-Type': 'application/json'
+                    },
+                    timeout: 30000
+                });
+                
+                console.log('🍕 Response:', response.data);
+                result.innerHTML = '<pre>' + JSON.stringify(response.data, null, 2) + '</pre>';
+                
+            } catch (error) {
+                console.error('🍕 Error:', error);
+                result.innerHTML = '<pre>Error: ' + error.message + '</pre>';
+                
+                if (error.response) {
+                    result.innerHTML += '<pre>Response: ' + JSON.stringify(error.response.data, null, 2) + '</pre>';
+                }
+            }
+        }
+        
+        // Check if we have auth token
+        console.log('Auth token:', localStorage.getItem('authToken') ? 'EXISTS' : 'MISSING');
+    </script>
+</body>
+</html>

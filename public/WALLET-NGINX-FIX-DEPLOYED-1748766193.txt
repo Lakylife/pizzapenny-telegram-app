@@ -1,0 +1,15 @@
+🔧 WALLET API FIX DEPLOYED!
+
+✅ NGINX konfiguraci opravena 
+✅ /api/wallet/ nyní správně proxy na backend port 5000
+✅ Wallet endpointy jsou nyní dostupné
+✅ API požadavky se už nedostávají 404 chyby
+
+PROSÍM VYMAŽTE CACHE A OBNOVTE STRÁNKU:
+1. Stiskněte Ctrl+Shift+Delete (nebo Cmd+Shift+Delete na Mac)
+2. Vymažte cache
+3. Stiskněte Ctrl+F5 pro úplné obnovení stránky
+
+Wallet tlačítka by nyní měla fungovat správně!
+
+Timestamp: 1748766193

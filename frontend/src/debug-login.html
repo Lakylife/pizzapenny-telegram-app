@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head><script src="/ultra-fix.js"></script><script src="/ultra-fix.js"></script>
+    <title>Debug Login - PizzaPenny</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: white;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .error {
+            color: #ff5555;
+        }
+        .success {
+            color: #55ff55;
+        }
+        pre {
+            background: #2a2a2a;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid #444;
+        }
+        .log-entry.error {
+            border-color: #ff5555;
+        }
+        .log-entry.success {
+            border-color: #55ff55;
+        }
+    </style>
+</head>
+<body>
+    <h1>PizzaPenny Debug Login</h1>
+    
+    <div>
+        <button onclick="testDirectLogin()">Test Direct Login API</button>
+        <button onclick="checkLocalStorage()">Check Local Storage</button>
+        <button onclick="clearAll()">Clear All Data</button>
+        <button onclick="goToApp()">Go to App</button>
+    </div>
+    
+    <h3>Console Log:</h3>
+    <div id="console"></div>
+    
+    <h3>Response:</h3>
+    <div id="response"></div>
+
+    <script>
+        const log = (message, type = 'info') => {
+            const console = document.getElementById('console');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            console.appendChild(entry);
+            console.scrollTop = console.scrollHeight;
+        };
+
+        async function testDirectLogin() {
+            log('Starting direct login test...');
+            
+            try {
+                const payload = {
+                    telegram_id: '1029377928',
+                    username: 'lakylifebtc',
+                    first_name: 'Lakylife',
+                    last_name: 'Btc'
+                };
+                
+                log('Sending request to /api/auth/login with payload: ' + JSON.stringify(payload));
+                
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload)
+                });
+                
+                log(`Response status: ${res.status} ${res.statusText}`);
+                
+                const data = await res.json();
+                document.getElementById('response').innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                
+                if (data.success && data.token) {
+                    log('Login successful! Token received.', 'success');
+                    localStorage.setItem('authToken', data.token);
+                    log('Token saved to localStorage');
+                    
+                    // Store user data
+                    if (data.user) {
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                        log('User data saved to localStorage');
+                    }
+                } else {
+                    log('Login failed: ' + (data.message || 'Unknown error'), 'error');
+                }
+            } catch (error) {
+                log('Error: ' + error.message, 'error');
+                console.error(error);
+            }
+        }
+        
+        function checkLocalStorage() {
+            log('Checking localStorage...');
+            const token = localStorage.getItem('authToken');
+            const user = localStorage.getItem('user');
+            
+            if (token) {
+                log('Token found: ' + token.substring(0, 20) + '...', 'success');
+            } else {
+                log('No token found in localStorage', 'error');
+            }
+            
+            if (user) {
+                log('User data found: ' + user.substring(0, 50) + '...', 'success');
+                document.getElementById('response').innerHTML = '<pre>User: ' + JSON.stringify(JSON.parse(user), null, 2) + '</pre>';
+            } else {
+                log('No user data found in localStorage', 'error');
+            }
+        }
+        
+        function clearAll() {
+            localStorage.clear();
+            sessionStorage.clear();
+            log('All storage cleared', 'success');
+            document.getElementById('response').innerHTML = '';
+        }
+        
+        function goToApp() {
+            window.location.href = '/';
+        }
+
+        // Auto-check on load
+        window.onload = () => {
+            checkLocalStorage();
+        };
+    </script>
+</body>
+</html>
